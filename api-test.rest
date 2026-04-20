@@ -1,0 +1,103 @@
+### Officers API Endpoints Test File
+### For use with VS Code REST Client extension or Postman
+
+# Variables
+@baseUrl = http://127.0.0.1:8000
+@adminEmail = admin@citcs.edu
+@adminPassword = admin123
+
+###
+# Login to get session
+POST {{baseUrl}}/admin/login
+Content-Type: application/x-www-form-urlencoded
+
+email={{adminEmail}}&password={{adminPassword}}
+
+###
+# Get Dashboard (check session)
+GET {{baseUrl}}/admin/api/dashboard
+Cookie: citcs.sid={{sessionCookie}}
+
+###
+# Get All Officers (Main Endpoint - Should return array)
+GET {{baseUrl}}/admin/api/organizations
+Cookie: citcs.sid={{sessionCookie}}
+
+###
+# Get Officers (Alias)
+GET {{baseUrl}}/admin/api/organization-officers
+Cookie: citcs.sid={{sessionCookie}}
+
+###
+# Get Dashboard Stats
+GET {{baseUrl}}/admin/api/stats
+Cookie: citcs.sid={{sessionCookie}}
+
+###
+# Create New Officer
+POST {{baseUrl}}/admin/api/organizations-new
+Cookie: citcs.sid={{sessionCookie}}
+Content-Type: application/x-www-form-urlencoded
+
+name=John+Doe&position=Governor&section=CITCS+SC&description=Student+Governor
+
+###
+# Create New Officer with formdata
+POST {{baseUrl}}/admin/api/organizations-new
+Cookie: citcs.sid={{sessionCookie}}
+Content-Type: multipart/form-data; boundary=----FormBoundary7MA4YWxkTrZu0gW
+
+------FormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="name"
+
+Jane Smith
+------FormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="position"
+
+Secretary
+------FormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="section"
+
+CITCS SC
+------FormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="description"
+
+Secretary of the students council
+------FormBoundary7MA4YWxkTrZu0gW--
+
+###
+# Update Officer
+PUT {{baseUrl}}/admin/api/organizations/1
+Cookie: citcs.sid={{sessionCookie}}
+Content-Type: application/x-www-form-urlencoded
+
+name=John+Updated&position=Vice+Governor&section=CITCS+SC&description=Updated+position
+
+###
+# Delete Officer
+DELETE {{baseUrl}}/admin/api/organizations/1
+Cookie: citcs.sid={{sessionCookie}}
+
+###
+# Test response format
+# Expected: Array of officer objects
+# [
+#   {
+#     "id": 1,
+#     "name": "John Doe",
+#     "position": "Governor",
+#     "section": "CITCS SC",
+#     "profile_image": "Organization/image...jpg",
+#     "description": "...",
+#     "created_at": "...",
+#     "updated_at": "..."
+#   }
+# ]
+
+###
+# Instructions:
+# 1. Install VS Code "REST Client" extension (humao.rest-client)
+# 2. Replace {{sessionCookie}} with actual session cookie value from login response
+# 3. Click "Send Request" on any request above
+# 4. View response in the output panel
+# 5. Verify response format matches expected structure
